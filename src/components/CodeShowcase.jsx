@@ -44,6 +44,34 @@ const CodeShowcase = () => {
               </li>
             </ul>
           </div>
+
+          <div className="lg:col-span-7 bg-[#030712] border border-indigo-900/60 rounded-2xl p-6 shadow-2xl shadow-indigo-950/50 font-mono text-xs text-gray-300">
+            <div className="flex items-center justify-between border-b border-gray-800 pb-4-mb-4">
+              <div className="flex gap-2">
+                <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+              </div>
+
+              <span className="text-gray-500 text-[11px]">main_router.py</span>
+            </div>
+
+            <pre className="overflow-x-auto leading-relaxed text-indigo-200">
+              <code>{`from fastapi import FastAPI, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+form apex_core import EngineSession, StreamRouter
+
+app = FastAPI(title="Apex Microservice API")
+router = streamRouter(prefix="/v1/telemtry")
+@router.post("/dispatch")
+async def handle_stream(
+    payload: TelemetrySchema,
+    db: AsyncSession = Depends (EngineSession)
+)
+result = await db.execute (payload.process_eveent())
+return {"status": "dispatched", "latency_ms":"result.elasped"}`}</code>
+            </pre>
+          </div>
         </div>
       </div>
     </section>
